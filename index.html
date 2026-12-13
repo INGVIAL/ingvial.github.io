@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INGVIAL · Ingeniería civil</title>
-<meta name="description" content="Rutinas de AutoCAD y recursos gratuitos para aprender a trazar carreteras y diseñar pavimentos.">
+<meta name="description" content="Software y recursos técnicos gratuitos para estudiantes y profesionales de ingeniería civil.">
 <meta name="theme-color" content="#061f26">
 <meta property="og:title" content="INGVIAL · Ingeniería civil">
 <meta property="og:description" content="Conocimiento sin barreras al alcance de todos. Herramientas gratuitas para ingeniería vial.">
@@ -175,6 +175,21 @@ footer a:hover{color:var(--lime)}
 }
 #acceso [hidden]{display:none!important}
 [hidden]{display:none!important}
+/* INGVIAL PRO: refinamiento visual sin modificar servicios */
+:root{--night:#0a2031;--deep:#10243b;--paper:#f1f5f6;--green:#276954;--wrap:max(5vw,(100vw - 1280px)/2)}
+header{min-height:650px;min-height:min(760px,100svh);overflow:visible;background:radial-gradient(ellipse at 80% 45%,#1e5359,transparent 60%),var(--night)}
+header::before,.road{overflow:hidden}.road{right:0;width:min(53vw,750px);top:14%;opacity:.85}
+nav{gap:24px;border-bottom:1px solid #ffffff20;z-index:20}
+.nav-links{display:flex;gap:24px;font-size:15px;font-weight:700;color:#dce7e9}.nav-links a:hover{color:var(--lime)}
+#iv-nav-user{margin:0;padding:0;border:0}#iv-nav-user summary{margin:0}#iv-nav-user summary::after{content:"⌄";margin-left:10px}
+.hero{padding-block:55px 35px;max-width:800px}h1{font-size:clamp(48px,7.5vw,105px);line-height:1.02}.hero .lead{max-width:590px}.hero-benefits{position:relative;display:flex;flex-wrap:wrap;gap:14px 28px;padding:18px 0 34px;color:#d9e8df;font-weight:700;font-size:15px}
+.band{transform:none;margin:0;box-shadow:none}.track span{font-size:18px;padding:12px 0}
+main{padding-top:78px;padding-bottom:70px}.section-head{margin-bottom:30px}h2{font-size:clamp(34px,4.4vw,58px);line-height:1.05}
+.card{padding:22px;min-height:450px;border-radius:20px;box-shadow:0 8px 26px #10243b0a;transition:transform .25s,box-shadow .25s}.card:hover{background:#fff;color:var(--ink);border-color:#a3c1b6;box-shadow:0 18px 40px #10243b20}.card:hover>p,.card:hover details{color:var(--muted)}.card:hover .mono,.card:hover summary{color:var(--green)}.card:hover details{border-color:var(--line)}.card::before{display:none}
+.app-art{width:100%;height:auto;border-radius:12px;margin-bottom:16px;display:block}.card .icon{width:46px;height:46px}.card h3{font-size:25px}.card .badge{margin-top:auto}.badge.available{color:#205a35;background:#e1f4dd;border-color:#c0e5b9}.card button{justify-content:center;font-family:inherit;box-shadow:none}.activate-link{position:relative;font-size:15px;font-weight:800;color:var(--green);margin-top:12px;text-align:center}
+.closing{margin-bottom:65px;padding:clamp(30px,5vw,62px)}.closing::before{animation:none}.social-preview{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 24px}.social-preview span{border:1px solid #ffffff40;border-radius:10px;padding:10px 18px;color:#d0e3e6;font-weight:700}.community-note{font-size:15px!important}
+@media(max-width:800px){.nav-links{display:none}.road{opacity:.3;width:85%;right:0}.hero{padding-top:40px}.grid{gap:16px}}
+@media(max-width:640px){header{min-height:590px}nav{gap:8px}.logo{font-size:23px}.nav-cta,#iv-nav-user summary{font-size:12px!important;padding:9px!important}.hero-benefits{gap:8px 16px;font-size:13px}.card{min-height:0}.hero{padding-bottom:25px}main{padding-top:55px}.closing{margin-bottom:36px}}
 </style>
 </head>
 <body>
@@ -192,12 +207,12 @@ footer a:hover{color:var(--lime)}
   </svg>
 
   <nav>
-    <a class="logo" href="#">ING<span>VIAL</span></a>
+    <a class="logo" href="#">ING<span>VIAL</span></a><div class="nav-links"><a href="#recursos">Aplicaciones</a><a href="#acceso">Mi acceso</a><a href="#comunidad">Comunidad</a></div>
     <div style="position:relative;z-index:10"><a id="iv-nav-login" class="nav-cta" href="#acceso">Ingresar / Registrarme</a><details id="iv-nav-user" hidden style="position:relative"><summary style="cursor:pointer;color:#bef477;font-size:17px;font-weight:bold;border:1px solid #bef477;border-radius:10px;padding:10px">✓ Mi cuenta · Sesión iniciada</summary><div style="position:absolute;right:0;background:#10243b;border:1px solid #54727b;border-radius:10px;padding:16px;width:min(290px,85vw);color:white"><strong id="iv-nav-email" style="overflow-wrap:anywhere"></strong><p>Una cuenta para todas las aplicaciones.</p><a href="#recursos" style="color:#bef477">Mis herramientas</a><button id="iv-nav-logout" style="display:block;margin-top:12px;padding:10px;cursor:pointer">Cerrar sesión</button></div></details></div>
   </nav>
 
   <section class="hero">
-    <span class="tag mono">Comunidad de ingeniería civil</span>
+    <span class="tag mono">Ingeniería civil · Tecnología · Investigación</span>
     <h1>
       <span class="line"><span>Conocimiento</span></span>
       <span class="line"><span class="hl">sin barreras</span></span>
@@ -209,7 +224,7 @@ footer a:hover{color:var(--lime)}
     </div>
   </section>
 
-  <a class="scroll mono" href="#recursos"><i></i>Desliza</a>
+  <div class="hero-benefits"><span>✓ Acceso gratuito</span><span>✓ Cuenta única</span><span>✓ Activación por aplicación</span></div>
 </header>
 
 <div class="band" aria-hidden="true">
@@ -222,7 +237,7 @@ footer a:hover{color:var(--lime)}
 <main id="recursos">
   <div class="section-head reveal">
     <div>
-      <span class="mono">Herramientas · En preparación</span>
+      <span class="mono">Catálogo de aplicaciones</span>
       <h2>Diseña vías <em>con precisión.</em></h2>
     </div>
     <p>Utilidades pensadas para estudiantes y profesionales del diseño vial.</p>
@@ -230,30 +245,30 @@ footer a:hover{color:var(--lime)}
 
   <div class="grid">
     <article class="card reveal">
-      <span class="num">01</span>
+      <svg class="app-art" viewBox="0 0 340 160" role="img" aria-label="Curvas de nivel esquemáticas" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="160" fill="#102c3d"/><g stroke="#416777" stroke-width=".6" opacity=".5"><path d="M0 0v160"/><path d="M32 0v160"/><path d="M64 0v160"/><path d="M96 0v160"/><path d="M128 0v160"/><path d="M160 0v160"/><path d="M192 0v160"/><path d="M224 0v160"/><path d="M256 0v160"/><path d="M288 0v160"/><path d="M320 0v160"/><path d="M352 0v160"/><path d="M0 0h340"/><path d="M0 32h340"/><path d="M0 64h340"/><path d="M0 96h340"/><path d="M0 128h340"/><path d="M0 160h340"/></g><g fill="none" stroke="#72a6a0" stroke-width="1.2"><ellipse cx="180" cy="80" rx="20" ry="10" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="39" ry="18" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="58" ry="26" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="77" ry="34" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="96" ry="42" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="115" ry="50" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="134" ry="58" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="153" ry="66" transform="rotate(-23 180 80)"/><ellipse cx="180" cy="80" rx="172" ry="74" transform="rotate(-23 180 80)"/></g><path d="M20 132L315 25" stroke="#bef477" stroke-width="3" stroke-dasharray="9 5"/><circle cx="20" cy="132" r="5" fill="#bef477"/><circle cx="315" cy="25" r="5" fill="#bef477"/></svg>
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></span>
       <span class="mono">AutoCAD</span>
       <h3>OroVial 2026</h3>
       <p>Clasificación del terreno según su orografía.</p>
-      <span class="badge">GRATUITO</span><button id="iv-download" class="btn btn-primary" style="position:relative;border:0;cursor:pointer;margin-top:12px" disabled>Descargar OroVial</button><p id="iv-download-status" role="status" style="font-size:14px"></p>
-      <details><summary>¿Cuándo usarla?</summary>Al estudiar el relieve de una zona antes de comparar alternativas de trazado.</details>
+      <span class="badge available">DISPONIBLE · GRATIS</span><button id="iv-download" class="btn btn-primary" style="position:relative;border:0;cursor:pointer;margin-top:12px" disabled>Descargar OroVial</button><p id="iv-download-status" role="status" style="font-size:14px"></p>
+      <a class="activate-link" href="/orovial/activar/">Generar código de activación →</a><details><summary>¿Cuándo usarla?</summary>Al estudiar el relieve de una zona antes de comparar alternativas de trazado.</details>
     </article>
 
     <article class="card reveal">
-      <span class="num">02</span>
+      <svg class="app-art" viewBox="0 0 340 160" role="img" aria-label="Trazado de gradiente esquemático" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="160" fill="#102c3d"/><g stroke="#416777" stroke-width=".6" opacity=".5"><path d="M0 0v160"/><path d="M32 0v160"/><path d="M64 0v160"/><path d="M96 0v160"/><path d="M128 0v160"/><path d="M160 0v160"/><path d="M192 0v160"/><path d="M224 0v160"/><path d="M256 0v160"/><path d="M288 0v160"/><path d="M320 0v160"/><path d="M352 0v160"/><path d="M0 0h340"/><path d="M0 32h340"/><path d="M0 64h340"/><path d="M0 96h340"/><path d="M0 128h340"/><path d="M0 160h340"/></g><g fill="none" stroke="#72a6a0"><path d="M-70 0q90 80 0 160"/><path d="M-24 0q90 80 0 160"/><path d="M22 0q90 80 0 160"/><path d="M68 0q90 80 0 160"/><path d="M114 0q90 80 0 160"/><path d="M160 0q90 80 0 160"/><path d="M206 0q90 80 0 160"/><path d="M252 0q90 80 0 160"/><path d="M298 0q90 80 0 160"/></g><path d="M12 138L65 110 95 129 142 70 190 92 235 36 324 16" fill="none" stroke="#bef477" stroke-width="3"/><g fill="#bef477"><circle cx="12" cy="138" r="4"/><circle cx="65" cy="110" r="4"/><circle cx="95" cy="129" r="4"/><circle cx="142" cy="70" r="4"/><circle cx="190" cy="92" r="4"/><circle cx="235" cy="36" r="4"/><circle cx="324" cy="16" r="4"/></g></svg>
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-1 6-5 9-5s5 3 9 2"/><path d="M3 11c4-1 6-5 9-5s5 3 9 2" opacity=".45"/><path d="M5 21l14-14" stroke-dasharray="2 3"/></svg></span>
       <span class="mono">AutoCAD</span>
-      <h3>GradienteVial</h3>
+      <h3>GradienteVial 2026</h3>
       <p>Trazado de líneas de gradiente sobre curvas de nivel.</p>
       <span class="badge">PRÓXIMAMENTE</span>
       <details><summary>¿Cuándo usarla?</summary>Al explorar por dónde puede pasar una carretera con una pendiente determinada.</details>
     </article>
 
     <article class="card reveal">
-      <span class="num">03</span>
+      <svg class="app-art" viewBox="0 0 340 160" role="img" aria-label="Sección esquemática de pavimento" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="160" fill="#102c3d"/><g stroke="#416777" stroke-width=".6" opacity=".5"><path d="M0 0v160"/><path d="M32 0v160"/><path d="M64 0v160"/><path d="M96 0v160"/><path d="M128 0v160"/><path d="M160 0v160"/><path d="M192 0v160"/><path d="M224 0v160"/><path d="M256 0v160"/><path d="M288 0v160"/><path d="M320 0v160"/><path d="M352 0v160"/><path d="M0 0h340"/><path d="M0 32h340"/><path d="M0 64h340"/><path d="M0 96h340"/><path d="M0 128h340"/><path d="M0 160h340"/></g><path d="M30 55L230 55 310 25 110 25Z" fill="#d6e2df"/><path d="M30 55h200v25H30Z" fill="#aabbbd"/><path d="M230 55l80-30v25l-80 30Z" fill="#829eaa"/><path d="M30 80h200v25H30Z" fill="#9e916d"/><path d="M230 80l80-30v25l-80 30Z" fill="#817452"/><path d="M30 105h200v25H30Z" fill="#536d65"/><path d="M230 105l80-30v25l-80 30Z" fill="#426058"/><path d="M20 55v25m-5-25h10m-10 25h10" stroke="#bef477" stroke-width="2"/></svg>
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="5" rx="1"/><path d="M3 15h18M3 19h18" opacity=".55"/></svg></span>
       <span class="mono">Pavimentos</span>
-      <h3>VialCalc Rígido</h3>
+      <h3>VialCalc Rígido 2026</h3>
       <p>Diseño de pavimentos rígidos con el método AASHTO 93.</p>
       <span class="badge">PRÓXIMAMENTE</span>
       <details><summary>¿Cuándo usarla?</summary>Al evaluar cómo cambia el espesor de la losa según el tránsito de diseño.</details>
@@ -268,11 +283,11 @@ footer a:hover{color:var(--lime)}
 <button id="iv-logout" class="btn" style="border:1px solid #fff;background:transparent;color:white;cursor:pointer" hidden>Cerrar sesión</button>
 <div id="iv-activation" hidden style="margin:20px auto;max-width:580px"><button id="iv-code" class="btn btn-primary">Generar código de activación OroVial 2026</button><p id="iv-code-status" role="status"></p><input id="iv-code-value" readonly aria-label="Código de activación" style="width:100%;padding:12px;color:#10243b;background:white" hidden><button id="iv-copy-code" class="btn" hidden>Copiar código</button></div><p id="iv-status" role="status" aria-live="polite" style="margin-top:18px">Cargando acceso seguro…</p>
 </section>
-<section class="closing reveal">
-  <span class="mono">INGVIAL</span>
+<section id="comunidad" class="closing reveal">
+  <span class="mono">Comunidad INGVIAL</span>
   <h2>Conocimiento <span>sin barreras</span> al alcance de todos.</h2>
   <p>Rutinas de AutoCAD y recursos gratuitos para aprender a trazar carreteras y diseñar pavimentos.</p>
-  <a class="btn btn-primary" href="#recursos">Ver herramientas <span class="arrow">↑</span></a>
+  <p class="community-note">Próximamente: canales oficiales, tutoriales y novedades.</p><div class="social-preview" aria-label="Redes sociales en preparación"><span>Facebook</span><span>YouTube</span><span>TikTok</span></div><a class="btn btn-primary" href="#recursos">Ver herramientas <span class="arrow">↑</span></a>
 </section>
 
 <footer>
