@@ -265,7 +265,7 @@ footer a:hover{color:var(--lime)}
 <p>Accede con tu cuenta de Google. Guardamos tu correo e identidad básica para gestionar tu acceso; no solicitamos contraseñas ni acceso a tus archivos. No publicamos tus datos.</p>
 <button id="iv-login" class="btn btn-primary" style="border:0;cursor:pointer" disabled>Continuar con Google</button>
 <button id="iv-logout" class="btn" style="border:1px solid #fff;background:transparent;color:white;cursor:pointer" hidden>Cerrar sesión</button>
-<p id="iv-status" role="status" aria-live="polite" style="margin-top:18px">Cargando acceso seguro…</p>
+<div id="iv-activation" hidden style="margin:20px auto;max-width:580px"><button id="iv-code" class="btn btn-primary">Generar código de activación OroVial 2026</button><p id="iv-code-status" role="status"></p><input id="iv-code-value" readonly aria-label="Código de activación" style="width:100%;padding:12px;color:#10243b;background:white" hidden><button id="iv-copy-code" class="btn" hidden>Copiar código</button></div><p id="iv-status" role="status" aria-live="polite" style="margin-top:18px">Cargando acceso seguro…</p>
 </section>
 <section class="closing reveal">
   <span class="mono">INGVIAL</span>
@@ -305,8 +305,11 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const client=createClient('https://tpuxmjvemkscinxgtxhz.supabase.co',"sb_publishable_mLXMqoo48YNwuLM5UC-oDA_NzOZBk6a");
 const login=document.getElementById('iv-login'), logout=document.getElementById('iv-logout'), status=document.getElementById('iv-status');
 const dl=document.getElementById('iv-download'), ds=document.getElementById('iv-download-status');
+const act=document.getElementById('iv-activation'), codeBtn=document.getElementById('iv-code'), codeValue=document.getElementById('iv-code-value'), codeStatus=document.getElementById('iv-code-status'), copyBtn=document.getElementById('iv-copy-code');
+codeBtn.onclick=async()=>{codeBtn.disabled=true;codeValue.hidden=true;copyBtn.hidden=true;codeStatus.textContent='Generando código…';try{const {data,error}=await client.rpc('ingvial_issue_activation');if(error)throw error;codeValue.value=data;codeValue.hidden=false;copyBtn.hidden=false;codeStatus.textContent='Copia el código en AutoCAD. Válido durante 15 minutos y para un solo uso.';}catch(e){codeStatus.textContent='No se pudo generar el código. Verifica tu sesión.';}finally{codeBtn.disabled=false;}};
+copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(codeValue.value);codeStatus.textContent='Código copiado. Pégalo en AutoCAD.';}catch(e){codeValue.select();codeStatus.textContent='Selecciona y copia el código manualmente.';}};
 let signedIn=false;
-function render(session){signedIn=!!session;dl.disabled=false;dl.textContent=session?'Descargar OroVial gratis':'Ingresar para descargar';login.hidden=!!session;login.disabled=false;logout.hidden=!session;status.textContent=session?'Sesión iniciada. Puedes acceder a las herramientas disponibles.':'Registro gratuito con una cuenta de Google.';}
+function render(session){signedIn=!!session;act.hidden=!session;if(!session){codeValue.value="";codeValue.hidden=true;copyBtn.hidden=true;codeStatus.textContent="";}dl.disabled=false;dl.textContent=session?'Descargar OroVial gratis':'Ingresar para descargar';login.hidden=!!session;login.disabled=false;logout.hidden=!session;status.textContent=session?'Sesión iniciada. Puedes acceder a las herramientas disponibles.':'Registro gratuito con una cuenta de Google.';}
 client.auth.onAuthStateChange((_event,session)=>render(session));
 const {data,error}=await client.auth.getSession();render(data.session);if(error)status.textContent='No se pudo recuperar la sesión. Intenta nuevamente.';
 login.onclick=async()=>{login.disabled=true;try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://ingvial.github.io/'}});if(error)throw error;}catch(e){status.textContent='No se pudo iniciar sesión. Intenta nuevamente.';login.disabled=false;}};
