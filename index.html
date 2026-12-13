@@ -174,6 +174,7 @@ footer a:hover{color:var(--lime)}
   html{scroll-behavior:auto}
 }
 #acceso [hidden]{display:none!important}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -192,7 +193,7 @@ footer a:hover{color:var(--lime)}
 
   <nav>
     <a class="logo" href="#">ING<span>VIAL</span></a>
-    <a class="nav-cta" href="#acceso">Ingresar / Registrarme</a>
+    <div style="position:relative;z-index:10"><a id="iv-nav-login" class="nav-cta" href="#acceso">Ingresar / Registrarme</a><details id="iv-nav-user" hidden style="position:relative"><summary style="cursor:pointer;color:#bef477;font-size:17px;font-weight:bold;border:1px solid #bef477;border-radius:10px;padding:10px">✓ Mi cuenta · Sesión iniciada</summary><div style="position:absolute;right:0;background:#10243b;border:1px solid #54727b;border-radius:10px;padding:16px;width:min(290px,85vw);color:white"><strong id="iv-nav-email" style="overflow-wrap:anywhere"></strong><p>Una cuenta para todas las aplicaciones.</p><a href="#recursos" style="color:#bef477">Mis herramientas</a><button id="iv-nav-logout" style="display:block;margin-top:12px;padding:10px;cursor:pointer">Cerrar sesión</button></div></details></div>
   </nav>
 
   <section class="hero">
@@ -308,10 +309,11 @@ const dl=document.getElementById('iv-download'), ds=document.getElementById('iv-
 const act=document.getElementById('iv-activation'), codeBtn=document.getElementById('iv-code'), codeValue=document.getElementById('iv-code-value'), codeStatus=document.getElementById('iv-code-status'), copyBtn=document.getElementById('iv-copy-code');
 codeBtn.onclick=async()=>{codeBtn.disabled=true;codeValue.hidden=true;copyBtn.hidden=true;codeStatus.textContent='Generando código…';try{const {data,error}=await client.rpc('ingvial_issue_activation');if(error)throw error;codeValue.value=data;codeValue.hidden=false;copyBtn.hidden=false;codeStatus.textContent='Copia el código en AutoCAD. Válido durante 15 minutos y para un solo uso.';}catch(e){codeStatus.textContent='No se pudo generar el código. Verifica tu sesión.';}finally{codeBtn.disabled=false;}};
 copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(codeValue.value);codeStatus.textContent='Código copiado. Pégalo en AutoCAD.';}catch(e){codeValue.select();codeStatus.textContent='Selecciona y copia el código manualmente.';}};
+document.getElementById('iv-nav-logout').onclick=()=>client.auth.signOut();
 let signedIn=false;
-function render(session){signedIn=!!session;act.hidden=!session;if(!session){codeValue.value="";codeValue.hidden=true;copyBtn.hidden=true;codeStatus.textContent="";}dl.disabled=false;dl.textContent=session?'Descargar OroVial gratis':'Ingresar para descargar';login.hidden=!!session;login.disabled=false;logout.hidden=!session;status.textContent=session?'Sesión iniciada. Puedes acceder a las herramientas disponibles.':'Registro gratuito con una cuenta de Google.';}
+function render(session){signedIn=!!session;document.getElementById('iv-nav-login').hidden=!!session;document.getElementById('iv-nav-user').hidden=!session;document.getElementById('iv-nav-email').textContent=session?.user?.email||'';if(!session)document.getElementById('iv-nav-user').open=false;act.hidden=!session;if(!session){codeValue.value="";codeValue.hidden=true;copyBtn.hidden=true;codeStatus.textContent="";}dl.disabled=false;dl.textContent=session?'Descargar OroVial gratis':'Ingresar para descargar';login.hidden=!!session;login.disabled=false;logout.hidden=!session;status.textContent=session?'Sesión iniciada. Puedes acceder a las herramientas disponibles.':'Registro gratuito con una cuenta de Google.';}
 client.auth.onAuthStateChange((_event,session)=>render(session));
-const {data,error}=await client.auth.getSession();render(data.session);if(data.session && sessionStorage.getItem('iv-return-product')==='orovial'){sessionStorage.removeItem('iv-return-product');location.replace('/orovial/activar/');}if(data.session && sessionStorage.getItem('iv-return-activation')==='1'){sessionStorage.removeItem('iv-return-activation');document.getElementById('acceso').scrollIntoView({block:'start'});history.replaceState(null,'',location.pathname+location.search+'#acceso');}if(error)status.textContent='No se pudo recuperar la sesión. Intenta nuevamente.';
+const {data,error}=await client.auth.getSession();render(data.session);if(data.session && sessionStorage.getItem('iv-return-admin')==='1'){sessionStorage.removeItem('iv-return-admin');location.replace('/admin/');}if(data.session && sessionStorage.getItem('iv-return-product')==='orovial'){sessionStorage.removeItem('iv-return-product');location.replace('/orovial/activar/');}if(data.session && sessionStorage.getItem('iv-return-activation')==='1'){sessionStorage.removeItem('iv-return-activation');document.getElementById('acceso').scrollIntoView({block:'start'});history.replaceState(null,'',location.pathname+location.search+'#acceso');}if(error)status.textContent='No se pudo recuperar la sesión. Intenta nuevamente.';
 login.onclick=async()=>{login.disabled=true;sessionStorage.setItem('iv-return-activation','1');try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://ingvial.github.io/'}});if(error)throw error;}catch(e){status.textContent='No se pudo iniciar sesión. Intenta nuevamente.';login.disabled=false;}};
 dl.onclick=async()=>{if(!signedIn){document.getElementById('acceso').scrollIntoView({behavior:'smooth'});return;}dl.disabled=true;ds.textContent='Preparando descarga…';try{const {data,error}=await client.storage.from('ingvial-lisp').download('OroVial.lsp');if(error)throw error;const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download='OroVial.lsp';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);ds.textContent='Descarga iniciada.';}catch(e){ds.textContent='Archivo aún no disponible o sesión vencida. Intenta nuevamente.';}finally{dl.disabled=false;}};
 logout.onclick=async()=>{const {error}=await client.auth.signOut();if(error)status.textContent='No se pudo cerrar sesión. Intenta nuevamente.';};
