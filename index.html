@@ -190,6 +190,24 @@ main{padding-top:78px;padding-bottom:70px}.section-head{margin-bottom:30px}h2{fo
 .closing{margin-bottom:65px;padding:clamp(30px,5vw,62px)}.closing::before{animation:none}.social-preview{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 24px}.social-preview span{border:1px solid #ffffff40;border-radius:10px;padding:10px 18px;color:#d0e3e6;font-weight:700}.community-note{font-size:15px!important}
 @media(max-width:800px){.nav-links{display:none}.road{opacity:.3;width:85%;right:0}.hero{padding-top:40px}.grid{gap:16px}}
 @media(max-width:640px){header{min-height:590px}nav{gap:8px}.logo{font-size:23px}.nav-cta,#iv-nav-user summary{font-size:12px!important;padding:9px!important}.hero-benefits{gap:8px 16px;font-size:13px}.card{min-height:0}.hero{padding-bottom:25px}main{padding-top:55px}.closing{margin-bottom:36px}}
+/* Portada de comunidad: identidad aprobada */
+header{min-height: min(780px,100svh);background:radial-gradient(ellipse at 80% 40%,#1a4a51 0%,transparent 60%),radial-gradient(ellipse at 15% 90%,#1b354b 0%,transparent 55%),#0a2031}
+header .road{opacity:.25;right:0;top:12%;width:min(60vw,850px)}
+.brand-hero{max-width:100%;align-items:center;text-align:center;padding:clamp(35px,6vh,70px) 0 44px;gap:20px}
+.brand-word{font-size:clamp(58px,10vw,120px);letter-spacing:-.065em;line-height:1;margin:0;color:#fff;text-shadow:none}
+.brand-word span{color:var(--lime)}
+.brand-pillars{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,60px);color:#e3edf1}
+.brand-pillars>div{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:clamp(13px,1.5vw,17px);font-weight:700}
+.brand-pillars svg{color:var(--lime);width:34px;height:34px}
+.brand-motto{font-size:clamp(26px,4vw,48px);line-height:1.16;letter-spacing:-.035em;margin:8px 0 0;font-weight:800;color:#fff}
+.brand-motto span{color:var(--lime)}
+.brand-subtitle{margin:0;color:#c5dce0;font-size:clamp(17px,2vw,22px);font-weight:600}
+.brand-actions{display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:7px}
+.brand-actions .btn{justify-content:center;gap:12px;padding:15px 26px;font-size:clamp(16px,1.7vw,19px);box-shadow:0 10px 30px #bef47720}
+.brand-explore{display:flex;flex-direction:column;align-items:center;gap:4px;color:#c5dce0;font-size:15px;font-weight:600}
+.brand-explore span{color:var(--lime);font-size:25px;line-height:1.2}
+.brand-explore:hover{color:white}
+@media(max-width:640px){header{min-height:0}.brand-hero{gap:17px;padding:40px 0 32px}.brand-word{font-size:clamp(52px,15vw,90px)}.brand-pillars{gap:22px}.brand-pillars svg{width:29px;height:29px}.brand-motto{font-size:clamp(24px,6.5vw,34px)}.brand-actions .btn{padding:13px 16px}.brand-actions{gap:18px}header .road{opacity:.13;width:95%}}
 </style>
 </head>
 <body>
@@ -211,20 +229,9 @@ main{padding-top:78px;padding-bottom:70px}.section-head{margin-bottom:30px}h2{fo
     <div style="position:relative;z-index:10"><a id="iv-nav-login" class="nav-cta" href="#acceso">Ingresar / Registrarme</a><details id="iv-nav-user" hidden style="position:relative"><summary style="cursor:pointer;color:#bef477;font-size:17px;font-weight:bold;border:1px solid #bef477;border-radius:10px;padding:10px">✓ Mi cuenta · Sesión iniciada</summary><div style="position:absolute;right:0;background:#10243b;border:1px solid #54727b;border-radius:10px;padding:16px;width:min(290px,85vw);color:white"><strong id="iv-nav-email" style="overflow-wrap:anywhere"></strong><p>Una cuenta para todas las aplicaciones.</p><a href="#recursos" style="color:#bef477">Mis herramientas</a><button id="iv-nav-logout" style="display:block;margin-top:12px;padding:10px;cursor:pointer">Cerrar sesión</button></div></details></div>
   </nav>
 
-  <section class="hero">
-    <span class="tag mono">Ingeniería civil · Tecnología · Investigación</span>
-    <h1>
-      <span class="line"><span>Conocimiento</span></span>
-      <span class="line"><span class="hl">sin barreras</span></span>
-      <span class="line"><span class="dim">al alcance de todos.</span></span>
-    </h1>
-    <p class="lead">Rutinas de AutoCAD y recursos gratuitos para aprender a trazar carreteras y diseñar pavimentos.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#recursos">Explorar herramientas <span class="arrow">↓</span></a>
-    </div>
-  </section>
+  <section class="hero brand-hero" aria-labelledby="brand-title"><h1 id="brand-title" class="brand-word">ING<span>VIAL</span></h1><div class="brand-pillars"><div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-8 17m8-17 8 17M7 14h10"/><circle cx="12" cy="4" r="2"/></svg><span>Ingeniería</span></div><div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>Tecnología</span></div><div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 4 4-3 3-4-4zM12 9l3 3a5 5 0 0 1-5 8H5m1-5h7M4 21h16M17 14v3"/></svg><span>Investigación</span></div></div><h2 class="brand-motto">Conocimiento <span>sin barreras,</span><br>al alcance de todos.</h2><p class="brand-subtitle">Aprende, crea y avanza.</p><div class="brand-actions"><a class="btn btn-primary" href="#acceso"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M17 7a3 3 0 0 1 0 6m1 2a5 5 0 0 1 3 5"/></svg>Únete a nuestra comunidad</a><a class="brand-explore" href="#recursos">Descubre nuestras aplicaciones <span aria-hidden="true">↓</span></a></div></section>
 
-  <div class="hero-benefits"><span>✓ Acceso gratuito</span><span>✓ Cuenta única</span><span>✓ Activación por aplicación</span></div>
+  
 </header>
 
 <div class="band" aria-hidden="true">
