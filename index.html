@@ -191,7 +191,7 @@ footer a:hover{color:var(--lime)}
 
   <nav>
     <a class="logo" href="#">ING<span>VIAL</span></a>
-    <a class="nav-cta" href="#recursos">Herramientas</a>
+    <a class="nav-cta" href="#acceso">Ingresar / Registrarme</a>
   </nav>
 
   <section class="hero">
@@ -259,6 +259,13 @@ footer a:hover{color:var(--lime)}
   </div>
 </main>
 
+<section id="acceso" class="closing" style="margin-top:0">
+<span class="mono">Comunidad gratuita</span><h2>Tu cuenta <span>INGVIAL</span></h2>
+<p>Accede con tu cuenta de Google. Guardamos tu correo e identidad básica para gestionar tu acceso; no solicitamos contraseñas ni acceso a tus archivos. No publicamos tus datos.</p>
+<button id="iv-login" class="btn btn-primary" style="border:0;cursor:pointer" disabled>Continuar con Google</button>
+<button id="iv-logout" class="btn" style="border:1px solid #fff;background:transparent;color:white;cursor:pointer" hidden>Cerrar sesión</button>
+<p id="iv-status" role="status" aria-live="polite" style="margin-top:18px">Cargando acceso seguro…</p>
+</section>
 <section class="closing reveal">
   <span class="mono">INGVIAL</span>
   <h2>Conocimiento <span>sin barreras</span> al alcance de todos.</h2>
@@ -291,6 +298,16 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
   c.style.setProperty('--x',e.clientX-r.left+'px');
   c.style.setProperty('--y',e.clientY-r.top+'px');
 }));
+</script>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
+const client=createClient('https://tpuxmjvemkscinxgtxhz.supabase.co',"sb_publishable_mLXMqoo48YNwuLM5UC-oDA_NzOZBk6a");
+const login=document.getElementById('iv-login'), logout=document.getElementById('iv-logout'), status=document.getElementById('iv-status');
+function render(session){login.hidden=!!session;login.disabled=false;logout.hidden=!session;status.textContent=session?'Sesión iniciada. Las aplicaciones estarán disponibles cuando se publiquen.':'Registro gratuito con una cuenta de Google.';}
+client.auth.onAuthStateChange((_event,session)=>render(session));
+const {data,error}=await client.auth.getSession();render(data.session);if(error)status.textContent='No se pudo recuperar la sesión. Intenta nuevamente.';
+login.onclick=async()=>{login.disabled=true;try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://ingvial.github.io/'}});if(error)throw error;}catch(e){status.textContent='No se pudo iniciar sesión. Intenta nuevamente.';login.disabled=false;}};
+logout.onclick=async()=>{const {error}=await client.auth.signOut();if(error)status.textContent='No se pudo cerrar sesión. Intenta nuevamente.';};
 </script>
 </body>
 </html>
